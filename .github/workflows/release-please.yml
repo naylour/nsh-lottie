@@ -5,7 +5,8 @@ on:
     branches: [main]
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  contents: read
 
 concurrency:
   group: release-please-${{ github.repository }}
@@ -27,6 +28,7 @@ jobs:
       - id: release
         uses: googleapis/release-please-action@v4.4.1
         with:
+          token: ${{ secrets.RELEASE_PLEASE_TOKEN || github.token }}
           target-branch: ${{ github.event.repository.default_branch }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json

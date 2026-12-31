@@ -27,17 +27,17 @@
         {
           "type": "toml",
           "path": "Cargo.toml",
-          "jsonpath": "$.workspace.dependencies.nsh-lottie-android.version"
+          "jsonpath": "$.workspace.dependencies['nsh-lottie-android'].version"
         },
         {
           "type": "toml",
           "path": "Cargo.toml",
-          "jsonpath": "$.workspace.dependencies.nsh-lottie-apple.version"
+          "jsonpath": "$.workspace.dependencies['nsh-lottie-apple'].version"
         },
         {
           "type": "toml",
           "path": "Cargo.toml",
-          "jsonpath": "$.workspace.dependencies.nsh-lottie-portable.version"
+          "jsonpath": "$.workspace.dependencies['nsh-lottie-portable'].version"
         },
         {
           "type": "toml",
