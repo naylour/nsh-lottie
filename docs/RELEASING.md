@@ -9,19 +9,14 @@ them on crates.io.
 
 1. Merge releasable changes to `main` with Conventional Commit messages such as
    `feat(android): add native Lottie playback` or `fix(android): pause on detach`.
-2. On GitHub, run **Actions → Release Please → Run workflow** on the default
-   branch. The first release tag is `v0.1.0`; later proposals follow the commit
-   history.
-3. Review the proposed changelog, shared version, `[workspace.dependencies]`
-   versions, and `Cargo.lock`. Run `mise run ci` on the release branch before
-   merging. Depending on repository settings, a PR created with `GITHUB_TOKEN`
-   may not trigger CI automatically; use manual workflow dispatch if needed.
-4. Merge the reviewed release PR, then run **Release Please** again on the
-   default branch. Review the resulting draft GitHub release (you can add a
-   short human-written summary above the generated changelog — e.g. supported
-   platforms, Airbnb Lottie version, and APK footprint highlights) and click
-   **Publish release**. Publishing the release automatically triggers
-   **Actions → Publish crates.io**.
+2. **Release Please** runs automatically on every push to `main` and opens (or
+   updates) a Release PR (`chore(main): release X.Y.Z`) with updated
+   `CHANGELOG.md`, shared version, `[workspace.dependencies]`, and `Cargo.lock`.
+3. Review and merge the Release PR.
+4. Immediately after the Release PR is merged into `main`, **Release Please**
+   creates the GitHub release and tag `vX.Y.Z` automatically and invokes
+   **Publish crates.io** (`publish.yml`), which runs the full release checks
+   and publishes all four crates to crates.io in dependency order.
 
 If GitHub refuses to open the release PR, check **Settings → Actions →
 General → Allow GitHub Actions to create and approve pull requests** and any
