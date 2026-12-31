@@ -15,6 +15,21 @@
         },
         {
           "type": "toml",
+          "path": "Cargo.toml",
+          "jsonpath": "$.workspace.dependencies.nsh-lottie-android.version"
+        },
+        {
+          "type": "toml",
+          "path": "Cargo.toml",
+          "jsonpath": "$.workspace.dependencies.nsh-lottie-apple.version"
+        },
+        {
+          "type": "toml",
+          "path": "Cargo.toml",
+          "jsonpath": "$.workspace.dependencies.nsh-lottie-portable.version"
+        },
+        {
+          "type": "toml",
           "path": "Cargo.lock",
           "jsonpath": "$.package[?(!@.source && (@.name.value == 'nsh-lottie' || @.name.value == 'nsh-lottie-android' || @.name.value == 'nsh-lottie-apple' || @.name.value == 'nsh-lottie-portable'))].version"
         }
