@@ -1,0 +1,16 @@
+[package]
+name = "nsh-lottie-android-demo"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+# This app has a separate lockfile; it isn't a released workspace member.
+[workspace]
+resolver = "3"
+
+[dependencies]
+nsh-core = "0.12"
+
+[target.'cfg(target_os = "android")'.dependencies]
+nsh-platform-android = { version = "0.12", default-features = false }
+nsh-lottie = { path = "../..", features = ["android"] }

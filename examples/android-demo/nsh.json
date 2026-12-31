@@ -1,0 +1,7 @@
+{
+    "name": "Lottie Android Demo",
+    "id": "com.naylour.nsh.lottie.demo",
+    "version": "0.1.0",
+    "rust": ".",
+    "root": "App"
+}
