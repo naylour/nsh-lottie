@@ -17,8 +17,11 @@ them on crates.io.
    merging. Depending on repository settings, a PR created with `GITHUB_TOKEN`
    may not trigger CI automatically; use manual workflow dispatch if needed.
 4. Merge the reviewed release PR, then run **Release Please** again on the
-   default branch. Review and publish the resulting draft GitHub release.
-   Publishing the release automatically triggers **Actions → Publish crates.io**.
+   default branch. Review the resulting draft GitHub release (you can add a
+   short human-written summary above the generated changelog — e.g. supported
+   platforms, Airbnb Lottie version, and APK footprint highlights) and click
+   **Publish release**. Publishing the release automatically triggers
+   **Actions → Publish crates.io**.
 
 If GitHub refuses to open the release PR, check **Settings → Actions →
 General → Allow GitHub Actions to create and approve pull requests** and any

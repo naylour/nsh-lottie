@@ -1,0 +1,53 @@
+name: Bug report
+description: Report a bug in nsh-lottie or a platform backend.
+title: "bug: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug! For security vulnerabilities, please use **Security → Advisories → Report a vulnerability** instead of a public issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and expected behavior.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Target platform
+      options:
+        - Android (arm64-v8a)
+        - Android (armeabi-v7a / x86_64)
+        - iOS / macOS
+        - Linux / Windows
+        - Host / compile-time
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: "nsh-lottie version, NSH version, Rust toolchain, and Android API level / device model."
+      placeholder: "nsh-lottie 0.1.0, NSH 0.12.0, Rust 1.101.0, Android 15 (API 35)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Minimal code snippet or steps (redact any private URLs or proprietary animation JSON).
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs or error output
+      render: text
