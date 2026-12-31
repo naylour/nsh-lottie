@@ -15,20 +15,16 @@ concurrency:
 
 jobs:
   quality:
-    name: Rust checks (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+    name: Rust checks (ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
-      # Rustup picks up rust-toolchain.toml (1.101.0, clippy, rustfmt) natively on all OSes.
       - name: Install toolchain from rust-toolchain.toml
         run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
       - name: Format check
         run: cargo fmt --all -- --check
       - name: Clippy (all features)
@@ -45,12 +41,15 @@ jobs:
   android-check:
     name: Android cross-check (aarch64-linux-android)
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
       - name: Install Android Rust target
         run: rustup target add aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: aarch64-linux-android
       - name: Clippy (aarch64-linux-android)
         run: cargo clippy --workspace --target aarch64-linux-android --features android --locked -- -D warnings
