@@ -1,0 +1,56 @@
+[workspace]
+members = [
+    "crates/nsh-lottie-android",
+    "crates/nsh-lottie-apple",
+    "crates/nsh-lottie-portable",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+# Matches the MSRV declared by nsh-core 0.12.0. The dev toolchain is pinned separately.
+rust-version = "1.97"
+repository = "https://github.com/Naylour/nsh-lottie"
+publish = false
+
+[workspace.dependencies]
+# Add NSH 0.12 dependencies here when an adapter starts using them.
+# Path-only while unpublished; read the release checklist before enabling publication.
+nsh-lottie-android = { path = "crates/nsh-lottie-android" }
+nsh-lottie-apple = { path = "crates/nsh-lottie-apple" }
+nsh-lottie-portable = { path = "crates/nsh-lottie-portable" }
+
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+
+[package]
+name = "nsh-lottie"
+description = "Lottie animation playback for Native Shell through platform-specific renderers."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+publish.workspace = true
+readme = "README.md"
+keywords = ["lottie", "animation", "native-shell"]
+categories = ["gui", "multimedia"]
+
+[features]
+# These select adapter scaffolds, not working renderers yet.
+default = []
+android = ["dep:nsh-lottie-android"]
+apple = ["dep:nsh-lottie-apple"]
+portable = ["dep:nsh-lottie-portable"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+nsh-lottie-android = { workspace = true, optional = true }
+
+[target.'cfg(any(target_os = "ios", target_os = "macos"))'.dependencies]
+nsh-lottie-apple = { workspace = true, optional = true }
+
+[dependencies]
+nsh-lottie-portable = { workspace = true, optional = true }
+
+[lints]
+workspace = true

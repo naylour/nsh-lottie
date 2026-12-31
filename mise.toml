@@ -1,0 +1,34 @@
+# Rust version and components come from rust-toolchain.toml.
+[settings]
+idiomatic_version_file_enable_tools = ["rust"]
+
+[tasks.check]
+description = "Type-check the complete workspace"
+run = "cargo check --workspace --all-targets --all-features --locked"
+
+[tasks.fmt]
+description = "Format all Rust crates"
+run = "cargo fmt --all"
+
+[tasks."fmt:check"]
+description = "Check formatting without modifying files"
+run = "cargo fmt --all -- --check"
+
+[tasks.lint]
+description = "Run Clippy and fail on warnings"
+run = "cargo clippy --workspace --all-targets --all-features --locked -- -D warnings"
+
+[tasks.test]
+description = "Run workspace unit, integration and doc tests"
+run = "cargo test --workspace --all-features --locked"
+
+[tasks.docs]
+description = "Build documentation and fail on warnings"
+run = "cargo doc --workspace --all-features --no-deps --locked"
+
+[tasks.docs.env]
+RUSTDOCFLAGS = "-D warnings"
+
+[tasks.ci]
+description = "Run the same quality checks as GitHub Actions"
+depends = ["fmt:check", "lint", "test", "docs"]

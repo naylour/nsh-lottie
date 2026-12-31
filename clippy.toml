@@ -1,0 +1,2 @@
+# Preserve Clippy's default allowlist and add project terminology.
+doc-valid-idents = ["NSH", "Bodymovin", "dotLottie", "LottieDrawable", "LottieAnimationView", "..."]
