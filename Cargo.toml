@@ -12,15 +12,17 @@ edition = "2024"
 # Matches the MSRV declared by nsh-core 0.12.0. The dev toolchain is pinned separately.
 rust-version = "1.97"
 repository = "https://github.com/naylour/nsh-lottie"
-publish = false
+publish = true
 license = "MIT"
 
 [workspace.dependencies]
-# Add NSH 0.12 dependencies here when an adapter starts using them.
-# Path-only while unpublished; read the release checklist before enabling publication.
-nsh-lottie-android = { path = "crates/nsh-lottie-android" }
-nsh-lottie-apple = { path = "crates/nsh-lottie-apple" }
-nsh-lottie-portable = { path = "crates/nsh-lottie-portable" }
+nsh-core = "0.12"
+nsh-platform-android = { version = "0.12", default-features = false }
+serde_json = "1"
+
+nsh-lottie-android = { version = "0.1.0", path = "crates/nsh-lottie-android" }
+nsh-lottie-apple = { version = "0.1.0", path = "crates/nsh-lottie-apple" }
+nsh-lottie-portable = { version = "0.1.0", path = "crates/nsh-lottie-portable" }
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
@@ -28,6 +30,7 @@ unsafe_op_in_unsafe_fn = "deny"
 [package]
 name = "nsh-lottie"
 description = "Lottie animation playback for Native Shell through platform-specific renderers."
+documentation = "https://docs.rs/nsh-lottie"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -37,9 +40,16 @@ license.workspace = true
 readme = "README.md"
 keywords = ["lottie", "animation", "native-shell"]
 categories = ["gui", "multimedia"]
+include = [
+    "/src/**",
+    "/tests/**",
+    "/LICENSE",
+    "/README.md",
+    "/CHANGELOG.md",
+]
 
 [features]
-# These select adapter scaffolds, not working renderers yet.
+# Android is implemented. Apple and portable are reserved scaffolds.
 default = []
 android = ["dep:nsh-lottie-android"]
 apple = ["dep:nsh-lottie-apple"]
@@ -52,6 +62,8 @@ nsh-lottie-android = { workspace = true, optional = true }
 nsh-lottie-apple = { workspace = true, optional = true }
 
 [dependencies]
+nsh-core.workspace = true
+serde_json.workspace = true
 nsh-lottie-portable = { workspace = true, optional = true }
 
 [lints]
