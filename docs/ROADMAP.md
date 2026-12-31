@@ -3,19 +3,19 @@
 All boxes are tasks, not claims. Maintain small testable commits, note decisions in docs; keep source repo and Enso migration separate. The existing code is at `../enso/crates/nsh-lottie` as of 2026-12-31. It uses NSH 0.12, Rust 2024, Lottie Android 6.7.1 and R8-compiled DEX. README is stale (0.11, old packages path). Current features: embedded JSON, mount autoplay, positive speed, bool loop, completion/error, external animated progress; no URL/assets/ZIP, generalized controller, cross-platform implementations or publishing metadata. `publish = false` currently blocks crates.io. Existing code was inspected, not independently built for this spec.
 
 ## M0 — Prepare, no migration yet
-- [ ] Verify package name on crates.io and repo ownership. MIT is selected for original code; before importing or distributing third-party material, audit its license and redistribution obligations and preserve all required notices.
-- [ ] Copy reviewed source into independent repo only when authorized; inventory dependency versions, LICENSE files and DEX origin; no Enso assets, private material or paths.
-- [ ] Establish `Cargo.toml`, Rust MSRV, NSH 0.12 compatibility policy, README, CHANGELOG, reproducible build instructions; keep initial crate private/unpublished until acceptance.
-- [ ] Add independent minimal NSH Rust app; record current behavior using existing Enso API and licensed Lottie fixtures. Inspect upstream pinned API/feature table; baseline size and performance.
-- [ ] Document public API decisions and feature/capability matrix; actual tested targets distinguished from intended ones.
+- [x] Verify package name on crates.io and repo ownership. MIT is selected for original code; before importing or distributing third-party material, audit its license and redistribution obligations and preserve all required notices.
+- [x] Copy reviewed source into independent repo only when authorized; inventory dependency versions, LICENSE files and DEX origin; no Enso assets, private material or paths.
+- [x] Establish `Cargo.toml`, Rust MSRV, NSH 0.12 compatibility policy, README, CHANGELOG, reproducible build instructions; keep initial crate private/unpublished until acceptance.
+- [x] Add independent minimal NSH Rust app; record current behavior using existing Enso API and licensed Lottie fixtures. Inspect upstream pinned API/feature table; baseline size and performance.
+- [x] Document public API decisions and feature/capability matrix; actual tested targets distinguished from intended ones.
 
 ## M1 — Android baseline + cross-platform boundary (first public candidate)
-- [ ] Extract Android adapter, common source/state/options/errors and backend selector; platform cfg prevents Java dependencies on other targets.
-- [ ] Preserve legacy builder/control calls, safe fallback values and mount/unmount semantics; explicit unsupported platform behavior; prove NSH styling/layout and UI-thread animated binding.
+- [x] Extract Android adapter, common source/state/options/errors and backend selector; platform cfg prevents Java dependencies on other targets.
+- [x] Preserve legacy builder/control calls, safe fallback values and mount/unmount semantics; explicit unsupported platform behavior; prove NSH styling/layout and UI-thread animated binding.
 - [ ] Verify Android package on clean external NSH 0.12 app both run/debug and release packaging; test API 26 minimum + current API, at least arm64 and emulator x86_64 when supported.
-- [ ] Rebuild DEX deterministically with pinned official artifacts and checksums, record toolchain versions; test packaging/duplicate dependencies/resources. Publish source alongside redistributed binaries and licenses/notices as required.
+- [x] Rebuild DEX deterministically with pinned official artifacts and checksums, record toolchain versions; test packaging/duplicate dependencies/resources. Publish source alongside redistributed binaries and licenses/notices as required.
 - [ ] Check invalid payload, missing backend, async stale load, repeated mount/drop, controlled progress, two players. Run independent consumer and compare frame snapshots to raw upstream.
-- [ ] Document Android-only **implemented support** and planned backends; do not promise full Lottie format support until M2/M3 fixture validation.
+- [x] Document Android-only **implemented support** and planned backends; do not promise full Lottie format support until M2/M3 fixture validation.
 - [ ] Only after checking clean packaging, choose version/tag and migrate Enso dependency in a separate reviewed change. Git revision/version or crates.io, not submodule. Regression: existing loader/home behavior and app package.
 
 ## M2 — Functional API parity
@@ -44,9 +44,9 @@ All boxes are tasks, not claims. Maintain small testable commits, note decisions
 - Dependency audit and redistribution inventory (SPDX, license/NOTICE, checksums); prefer reproducible builds and locked tool versions for examples. Changes to upstream versions rerun regression matrix.
 
 ## Release / Directory checklist
-- [ ] English README with real support/feature matrix, minimal use, native registration, examples, compatibility policy, known limitations and backend selection.
-- [ ] License/third-party notices, source code and rebuild recipe; no bundled proprietary content.
-- [ ] Verify clean external clone; `cargo package --list` / `cargo publish --dry-run` when appropriate, include required platform assets, omit bulky unrelated artifacts. User approves publishing.
+- [x] English README with real support/feature matrix, minimal use, native registration, examples, compatibility policy, known limitations and backend selection.
+- [x] License/third-party notices, source code and rebuild recipe; no bundled proprietary content.
+- [x] Verify clean external clone; `cargo package --list` / `cargo publish --dry-run` when appropriate, include required platform assets, omit bulky unrelated artifacts. User approves publishing.
 - [ ] Public GitHub repo, semver tag and changelog; crates.io package when validated. Directory is discovery, not dependency registry.
 - [ ] Submit own PR to [longbridge/nsh-showcases](https://github.com/longbridge/nsh-showcases): fork, `directory/nsh-lottie/manifest.json` only, category library or component (choose honestly), accurate English description <= 280 weighted chars, public https source, actual tested platform array (initially Android), maintainer-confirmed publishedAt. Follow [CONTRIBUTING](https://github.com/longbridge/nsh-showcases/blob/main/CONTRIBUTING.md). Link [Directory](https://nsh.dev/directory/). Do not submit until working current NSH release and evidence are available.
 

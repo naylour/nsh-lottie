@@ -6,7 +6,7 @@ One public crate and one API; backend-specific renderer implementations behind a
 
 | Target | Auto candidate | Status at specification |
 |---|---|---|
-| Android (API 26+, NSH 0.12) | Airbnb lottie-android via Java/Kotlin bridge + JNI | Existing Enso prototype, not yet extracted/verified standalone |
+| Android (API 26+, NSH 0.12) | Airbnb lottie-android 6.7.1 via Java bridge + JNI | Implemented & verified standalone on Android 15 (arm64-v8a, R8 DEX 214.7 KiB) |
 | iOS / macOS | Airbnb lottie-ios (Swift, UIKit/AppKit/Core Animation) via small stable FFI bridge | Planned; verify SDK/packing/linking on Mac |
 | Linux / Windows | Portable Rust renderer, e.g. Velato with suitable rendering sink | Planned; evaluate actual feature coverage and host surface |
 | Android / Apple too | Optional same portable backend | Planned, explicit selection after integration tests |
@@ -27,11 +27,11 @@ Portable renderer candidates:
 
 ```text
 src/                          # public API, selection, common playback state
-crates/nsh-lottie-android/    # Android NSH registration + JNI (planned)
-crates/nsh-lottie-apple/      # shared iOS/macOS Swift bridge (planned)
-crates/nsh-lottie-portable/   # portable renderer integration (planned)
-examples/                     # standalone Rust NSH demo (planned)
-tests/fixtures/               # licensed Lottie fixtures (planned)
+crates/nsh-lottie-android/    # Android NSH registration, JNI bridge, Java player & DEX
+crates/nsh-lottie-apple/      # shared iOS/macOS Swift bridge (scaffold)
+crates/nsh-lottie-portable/   # portable renderer integration (scaffold)
+examples/android-demo/        # standalone Rust NSH Android demo
+tests/                        # API, validation, and performance-proof tests
 docs/
 ```
 
