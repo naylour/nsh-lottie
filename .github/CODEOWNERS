@@ -1,0 +1,10 @@
+# Default owner for all files in the repository.
+* @naylour
+
+# Explicit ownership for security-sensitive and release-critical paths.
+/.github/ @naylour
+/Cargo.toml @naylour
+/Cargo.lock @naylour
+/release-please-config.json @naylour
+/crates/nsh-lottie-android/android/ @naylour
+/SECURITY.md @naylour

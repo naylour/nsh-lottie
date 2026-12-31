@@ -1,0 +1,30 @@
+name: Feature request
+description: Propose a new API capability or backend enhancement.
+title: "feat: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: Describe what you are trying to build with nsh-lottie and what is missing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed API or behavior
+      description: Share an example of the Rust API or behavior you would like to see.
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Target platforms
+      options:
+        - label: Android
+        - label: iOS / macOS
+        - label: Linux / Windows (portable)
+        - label: Web
