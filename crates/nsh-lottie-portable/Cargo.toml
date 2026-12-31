@@ -1,12 +1,20 @@
 [package]
 name = "nsh-lottie-portable"
-description = "Internal portable renderer adapter for nsh-lottie."
+description = "Internal portable renderer adapter scaffold for nsh-lottie."
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 repository.workspace = true
 publish.workspace = true
 license.workspace = true
+readme = "README.md"
+keywords = ["lottie", "animation", "native-shell"]
+categories = ["gui", "multimedia"]
+include = [
+    "/src/**",
+    "/LICENSE",
+    "/README.md",
+]
 
 [lints]
 workspace = true
