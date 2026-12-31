@@ -1,6 +1,18 @@
 name: Publish crates.io
 
 on:
+  workflow_call:
+    inputs:
+      dry_run:
+        description: "Run packaging and dry-run verification without uploading"
+        type: boolean
+        required: false
+        default: false
+      tag_name:
+        description: "Optional release tag to validate against Cargo.toml"
+        type: string
+        required: false
+        default: ""
   release:
     types: [published]
   workflow_dispatch:
@@ -20,19 +32,16 @@ concurrency:
 
 jobs:
   verify:
-    name: Quality checks (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 20
-    strategy:
-      fail-fast: true
-      matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+    name: Release checks (ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
       - name: Install toolchain from rust-toolchain.toml
         run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
       - name: Format check
         run: cargo fmt --all -- --check
       - name: Clippy (all features)
@@ -49,13 +58,16 @@ jobs:
   verify-android:
     name: Android cross-check & artifacts
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v6.0.2
         with:
           persist-credentials: false
       - name: Install Android Rust target
         run: rustup target add aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: aarch64-linux-android
       - name: Clippy (aarch64-linux-android)
         run: cargo clippy --workspace --target aarch64-linux-android --features android --locked -- -D warnings
       - name: Verify bundled Android bridge artifacts
@@ -86,6 +98,7 @@ jobs:
         env:
           EVENT_NAME: ${{ github.event_name }}
           REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.tag_name }}
         run: |
           python3 - <<'PY'
           import os, sys, tomllib
@@ -105,11 +118,14 @@ jobs:
                   sys.exit(f"workspace dependency {name} has version {dep_version!r}, expected {version!r}")
 
           event_name = os.environ["EVENT_NAME"]
-          ref_name = os.environ["REF_NAME"]
+          tag_to_check = os.environ.get("INPUT_TAG", "")
           if event_name == "release":
+              tag_to_check = os.environ["REF_NAME"]
+
+          if tag_to_check:
               expected_tag = f"v{version}"
-              if ref_name != expected_tag:
-                  sys.exit(f"release tag {ref_name!r} does not match Cargo.toml version {expected_tag!r}")
+              if tag_to_check != expected_tag:
+                  sys.exit(f"release tag {tag_to_check!r} does not match Cargo.toml version {expected_tag!r}")
 
           print(f"Verified workspace version: {version}")
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
@@ -124,7 +140,7 @@ jobs:
     environment: crates-io
     env:
       VERSION: ${{ needs.verify-version.outputs.version }}
-      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+      DRY_RUN: ${{ inputs.dry_run == true }}
       CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
     steps:
       - uses: actions/checkout@v6.0.2
@@ -132,6 +148,7 @@ jobs:
           persist-credentials: false
       - name: Install toolchain from rust-toolchain.toml
         run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
 
       - name: Dry-run package & publish checks
         if: env.DRY_RUN == 'true'

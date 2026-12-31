@@ -1,7 +1,8 @@
 name: Release Please
 
-# Manual while the workspace is a scaffold. Does not publish to crates.io.
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions: {}
@@ -19,9 +20,24 @@ jobs:
       contents: write
       pull-requests: write
       issues: write
+    outputs:
+      release_created: ${{ steps.release.outputs.release_created }}
+      tag_name: ${{ steps.release.outputs.tag_name }}
     steps:
-      - uses: googleapis/release-please-action@v4.4.1
+      - id: release
+        uses: googleapis/release-please-action@v4.4.1
         with:
           target-branch: ${{ github.event.repository.default_branch }}
           config-file: release-please-config.json
           manifest-file: .release-please-manifest.json
+
+  publish:
+    needs: release
+    if: ${{ needs.release.outputs.release_created == 'true' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/publish.yml
+    with:
+      dry_run: false
+      tag_name: ${{ needs.release.outputs.tag_name }}
+    secrets: inherit
