@@ -11,8 +11,9 @@ version = "0.1.0"
 edition = "2024"
 # Matches the MSRV declared by nsh-core 0.12.0. The dev toolchain is pinned separately.
 rust-version = "1.97"
-repository = "https://github.com/Naylour/nsh-lottie"
+repository = "https://github.com/naylour/nsh-lottie"
 publish = false
+license = "MIT"
 
 [workspace.dependencies]
 # Add NSH 0.12 dependencies here when an adapter starts using them.
@@ -32,6 +33,7 @@ edition.workspace = true
 rust-version.workspace = true
 repository.workspace = true
 publish.workspace = true
+license.workspace = true
 readme = "README.md"
 keywords = ["lottie", "animation", "native-shell"]
 categories = ["gui", "multimedia"]

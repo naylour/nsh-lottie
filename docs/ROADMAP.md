@@ -3,7 +3,7 @@
 All boxes are tasks, not claims. Maintain small testable commits, note decisions in docs; keep source repo and Enso migration separate. The existing code is at `../enso/crates/nsh-lottie` as of 2026-12-31. It uses NSH 0.12, Rust 2024, Lottie Android 6.7.1 and R8-compiled DEX. README is stale (0.11, old packages path). Current features: embedded JSON, mount autoplay, positive speed, bool loop, completion/error, external animated progress; no URL/assets/ZIP, generalized controller, cross-platform implementations or publishing metadata. `publish = false` currently blocks crates.io. Existing code was inspected, not independently built for this spec.
 
 ## M0 — Prepare, no migration yet
-- [ ] Verify package name on crates.io and repo ownership; choose license after auditing inherited code and redistribution obligations (recommend Apache-2.0 or MIT/Apache-2.0 for original work; preserve all upstream licenses/NOTICE).
+- [ ] Verify package name on crates.io and repo ownership. MIT is selected for original code; before importing or distributing third-party material, audit its license and redistribution obligations and preserve all required notices.
 - [ ] Copy reviewed source into independent repo only when authorized; inventory dependency versions, LICENSE files and DEX origin; no Enso assets, private material or paths.
 - [ ] Establish `Cargo.toml`, Rust MSRV, NSH 0.12 compatibility policy, README, CHANGELOG, reproducible build instructions; keep initial crate private/unpublished until acceptance.
 - [ ] Add independent minimal NSH Rust app; record current behavior using existing Enso API and licensed Lottie fixtures. Inspect upstream pinned API/feature table; baseline size and performance.

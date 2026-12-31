@@ -63,3 +63,7 @@ and [release workflow](docs/RELEASING.md).
 - [Backend architecture](docs/BACKENDS.md)
 - [Roadmap](docs/ROADMAP.md)
 - [Contribution workflow](docs/CONTRIBUTING.md)
+
+## License
+
+Original nsh-lottie code is licensed under [MIT](LICENSE). Third-party libraries and redistributed artifacts retain their own licenses and notices. No external renderer is bundled in this scaffold.
