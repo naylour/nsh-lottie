@@ -1,0 +1,41 @@
+[workspace]
+# Keep one unified release workflow for the whole workspace.
+# Only the root `nsh-lottie` crate owns the shared CHANGELOG.md, git tag,
+# and GitHub Release; internal adapter crates stay version-locked and publish
+# to crates.io in dependency order.
+changelog_update = false
+git_tag_enable = false
+git_release_enable = false
+publish = true
+# Disable cargo-semver-checks because platform adapter crates expose
+# target-gated code (e.g. target_os = "android") that does not compile for the
+# Linux host target on ubuntu-latest.
+semver_check = false
+pr_labels = ["release"]
+
+[[package]]
+name = "nsh-lottie"
+version_group = "nsh-lottie"
+changelog_update = true
+changelog_path = "CHANGELOG.md"
+changelog_include = [
+    "nsh-lottie-android",
+    "nsh-lottie-apple",
+    "nsh-lottie-portable",
+]
+git_tag_enable = true
+git_tag_name = "v{{ version }}"
+git_release_enable = true
+git_release_name = "v{{ version }}"
+
+[[package]]
+name = "nsh-lottie-android"
+version_group = "nsh-lottie"
+
+[[package]]
+name = "nsh-lottie-apple"
+version_group = "nsh-lottie"
+
+[[package]]
+name = "nsh-lottie-portable"
+version_group = "nsh-lottie"

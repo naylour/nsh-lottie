@@ -5,6 +5,6 @@
 /.github/ @naylour
 /Cargo.toml @naylour
 /Cargo.lock @naylour
-/release-please-config.json @naylour
+/release-plz.toml @naylour
 /crates/nsh-lottie-android/android/ @naylour
 /SECURITY.md @naylour

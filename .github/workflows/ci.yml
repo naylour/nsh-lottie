@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   quality:
@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install toolchain from rust-toolchain.toml
@@ -43,7 +43,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v6.0.2
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Install Android Rust target
@@ -53,3 +53,15 @@ jobs:
           key: aarch64-linux-android
       - name: Clippy (aarch64-linux-android)
         run: cargo clippy --workspace --target aarch64-linux-android --features android --locked -- -D warnings
+      - name: Verify bundled Android bridge artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in \
+            crates/nsh-lottie-android/android/lottie.dex \
+            crates/nsh-lottie-android/android/LICENSE-DEPENDENCIES.txt \
+            crates/nsh-lottie-android/android/LottiePlayer.java \
+            crates/nsh-lottie-android/android/rules.pro \
+            crates/nsh-lottie-android/android/rebuild.sh; do
+            test -s "$path" || { echo "Missing or empty required artifact: $path" >&2; exit 1; }
+          done
