@@ -1,0 +1,172 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run release gates and packaging dry-run without publishing"
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-plz-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Release checks (ubuntu-latest)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install toolchain from rust-toolchain.toml
+        run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
+      - name: Format check
+        run: cargo fmt --all -- --check
+      - name: Clippy (all features)
+        run: cargo clippy --workspace --all-targets --all-features --locked -- -D warnings
+      - name: Clippy (no default features)
+        run: cargo clippy --workspace --no-default-features --locked -- -D warnings
+      - name: Test suite
+        run: cargo test --workspace --all-features --locked
+      - name: Documentation check
+        run: cargo doc --workspace --all-features --no-deps --locked
+        env:
+          RUSTDOCFLAGS: -D warnings
+      - name: Verify workspace version alignment
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import sys, tomllib
+
+          with open("Cargo.toml", "rb") as f:
+              cargo = tomllib.load(f)
+
+          wp = cargo["workspace"]["package"]
+          version = wp["version"]
+          if not wp.get("publish", False):
+              sys.exit("workspace.package.publish must be true")
+
+          deps = cargo["workspace"]["dependencies"]
+          for name in ("nsh-lottie-android", "nsh-lottie-apple", "nsh-lottie-portable"):
+              dep_version = deps[name].get("version")
+              if dep_version != version:
+                  sys.exit(
+                      f"workspace dependency {name} has version {dep_version!r}, expected {version!r}"
+                  )
+
+          print(f"Verified workspace version alignment: {version}")
+          PY
+
+  verify-android:
+    name: Android cross-check & artifacts
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install Android Rust target
+        run: rustup target add aarch64-linux-android
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: aarch64-linux-android
+      - name: Clippy (aarch64-linux-android)
+        run: cargo clippy --workspace --target aarch64-linux-android --features android --locked -- -D warnings
+      - name: Verify bundled Android bridge artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          for path in \
+            crates/nsh-lottie-android/android/lottie.dex \
+            crates/nsh-lottie-android/android/LICENSE-DEPENDENCIES.txt \
+            crates/nsh-lottie-android/android/LottiePlayer.java \
+            crates/nsh-lottie-android/android/rules.pro \
+            crates/nsh-lottie-android/android/rebuild.sh; do
+            test -s "$path" || { echo "Missing or empty required artifact: $path" >&2; exit 1; }
+          done
+
+  dry-run:
+    name: Packaging dry-run
+    needs: [verify, verify-android]
+    if: github.event_name == 'workflow_dispatch' && inputs.dry_run == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Install toolchain from rust-toolchain.toml
+        run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
+      - name: Dry-run package & publish checks
+        shell: bash
+        run: |
+          set -euo pipefail
+          for pkg in nsh-lottie-android nsh-lottie-apple nsh-lottie-portable nsh-lottie; do
+            echo "=== Package list: $pkg ==="
+            cargo package -p "$pkg" --list --locked
+          done
+          for pkg in nsh-lottie-android nsh-lottie-apple nsh-lottie-portable; do
+            echo "=== Dry-run publish: $pkg ==="
+            cargo publish -p "$pkg" --dry-run --locked
+          done
+
+  release-plz-release:
+    name: Release & publish to crates.io
+    needs: [verify, verify-android]
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.dry_run != true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: crates-io
+    permissions:
+      contents: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install toolchain from rust-toolchain.toml
+        run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
+      - name: Run release-plz release
+        uses: release-plz/action@v0.5
+        with:
+          command: release
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+
+  release-plz-pr:
+    name: Open or update Release PR
+    needs: [release-plz-release]
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_dispatch' || inputs.dry_run != true)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Install toolchain from rust-toolchain.toml
+        run: rustup show active-toolchain
+      - uses: Swatinem/rust-cache@v2
+      - name: Run release-plz release-pr
+        uses: release-plz/action@v0.5
+        with:
+          command: release-pr
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

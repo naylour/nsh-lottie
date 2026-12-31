@@ -50,6 +50,6 @@ Examples:
 2. Run `mise run ci` and target-specific checks; explicitly record what was not testable.
 3. Review `git diff` and `git diff --staged`. Stage only task files, no credentials, local caches, or build outputs.
 4. Commit after authorization; use a clear PR title and summary of intent, changes, tests and limitations. Push/open PR only when authorized. Never sign a CLA, approve reviewer checklist or merge on behalf of the maintainer without instruction.
-5. The maintainer reviews and merges. Preserve Conventional Commit subjects in the final history so Release Please can infer version bumps. Do not edit release version/lock manually outside the documented release workflow.
+5. The maintainer reviews and merges. Preserve Conventional Commit subjects in the final history so `release-plz` can infer version bumps. Do not edit release version/lock manually outside the documented release workflow.
 
 See [RELEASING.md](RELEASING.md) for release preparation. This workflow applies equally to manual and AI-assisted development.
